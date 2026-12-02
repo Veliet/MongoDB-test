@@ -1,0 +1,3 @@
+// Active: 1795817129716@@yks@1998@sample_mflix
+
+db("sample_mflix").collection("movies").find({"imdb.rating": {$type: "number"}}).sort({"imdb.rating":-1}).limit(5).project({title:1, "imdb.rating":1, _id:0});

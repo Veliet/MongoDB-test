@@ -1,0 +1,3 @@
+// Active: 1795817129716@@yks@1998@sample_mflix
+
+db("sample_mflix").collection("movies").find({"directors.2": {$exists: true} }).project({directors: 1,title:1, _id:0});

@@ -1,0 +1,4 @@
+// Active: 1795730400660@@yks@1998@sample_mflix
+
+
+db("sample_mflix").collection("movies").find({title: {$regex:"The"}}).project({title:1, _id:0});

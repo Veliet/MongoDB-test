@@ -1,0 +1,19 @@
+// Active: 1796161319500@@yks@1998@sample_mflix
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $match:{
+          "awards.wins": {$exists: true, $ne: null}  
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            filme: "$title",
+            total_premios: "$awards.wins"
+        }
+    },
+    {
+        $sort: { total_premios:-1}
+    }
+]);

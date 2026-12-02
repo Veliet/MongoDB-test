@@ -1,0 +1,9 @@
+// Active: 1795730400660@@yks@1998@sample_mflix
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $match: {
+            title: "Doom"
+        }
+    }
+]);

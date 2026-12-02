@@ -1,0 +1,28 @@
+// Active: 1796161319500@@yks@1998@sample_mflix
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $match: {
+            genres: {$exists: true, $ne: []}
+        }
+    },
+    {
+        $unwind: "$genres"
+    },
+    {
+        $group: {
+            _id: "$genres",
+            total: {$sum:1}
+        }
+    },
+    {
+        $sort: {total: -1}
+    },
+    {
+        $project: {
+            _id: 0,
+            tag: "$_id",
+            total: 1
+        }
+    },
+]);

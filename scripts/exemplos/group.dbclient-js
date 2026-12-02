@@ -1,0 +1,35 @@
+// Active: 1795730400660@@yks@1998@sample_mflix
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $group: {
+            _id: "$year",
+            total: {$sum:1}
+        }
+    }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $group: {
+            _id: "$year",
+            total: {$sum:1},
+            list: {$push: "$$ROOT"} // $push $ROOT - TRÁS TODOS OS DADOS DE CADA ENTRADA NO DB
+        }
+    }
+]);
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $group: {
+            _id: {
+                $cond: {
+                    if:{$regexMatch: {input:"$title", regex: "Lov"}},
+                    then:":)",
+                    else:":("
+                }
+            },
+            average: {$avg: "$runtime"}
+        }
+    }
+]);

@@ -1,0 +1,26 @@
+// Active: 1796161319500@@yks@1998@sample_mflix
+
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $match: {
+          "imdb.rating": { $type: "number"},
+          countries: {$exists: true, $ne: []}  
+        }
+    },
+    {
+        $unwind: "$countries"
+    },
+    {
+        $group: {
+            _id: "$countries",
+            media: {
+                $avg: "$imdb.rating"
+            }
+        }
+    },
+    {
+        $sort: {
+            media: -1
+        }
+    }
+]);

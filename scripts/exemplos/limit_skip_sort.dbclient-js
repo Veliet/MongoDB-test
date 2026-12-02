@@ -1,0 +1,7 @@
+// Active: 1795730400660@@yks@1998@sample_mflix
+
+db("sample_mflix").collection("movies").aggregate([
+    {$skip:1000},
+    {$limit:10},
+    {$sort: {runtime:1}}
+]);

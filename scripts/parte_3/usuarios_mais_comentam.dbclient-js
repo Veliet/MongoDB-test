@@ -1,0 +1,30 @@
+// Active: 1795817129716@@yks@1998@sample_mflix
+
+db("sample_mflix").collection("users").aggregate([
+    {
+            $lookup: {
+            from: "comments",
+            localField: "email",
+            foreignField: "email",
+            as: "comentarios_por_user"
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            name: 1,
+            email: 1,
+            total_comentarios: {
+                $size: "$comentarios_por_user"
+            }
+        }
+    },
+    {
+        $sort: {
+            total_comentarios: -1
+        }
+    },
+        {
+        $limit: 10
+    }
+]);

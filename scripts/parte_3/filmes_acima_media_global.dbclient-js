@@ -1,0 +1,39 @@
+// Active: 1796161319500@@yks@1998@sample_mflix
+db("sample_mflix").collection("movies").aggregate([
+    {
+        $group: {
+            _id: null,
+            media_global: {
+                $avg: "$imdb.rating"
+            },
+            filmes: {
+                $push: {
+                    title: "$title",
+                    nota: "$imdb.rating"
+                }
+            }
+        }
+    },
+    {
+        $unwind: "$filmes"
+    },
+    {
+        $match: {
+            $expr: { $gt: ["$filmes.nota","$media_global"] }
+        }
+    },
+    {
+        $group: {
+            _id: null,
+            media_global: {$first: "$media_global"},
+            acima_da_media: {$push: "$filmes"}
+        }
+    },
+    {
+        $project:{
+            _id: 0,
+            media_global: 1,
+            acima_da_media: 1
+        }
+    }
+]);
